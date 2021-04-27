@@ -15,10 +15,10 @@ List<GroupBrandCateBO> list = new ArrayList<>(
 );  
     Map<String, String> map = list.stream().collect(Collectors.toMap(item -> item.getVersion(), item -> item.getGroupCode(), (oldVal, currVal) -> oldVal, LinkedHashMap::new));   
        System.out.println(map.getClass());  
-   Map<String, String> map0 = list.stream().collect(Collectors.toMap(item -> item.getVersion(), item -> item.getGroupCode(), (oldVal, currVal) -> oldVal));  
+    Map<String, String> map0 = list.stream().collect(Collectors.toMap(item -> item.getVersion(), item -> item.getGroupCode(), (oldVal, currVal) -> oldVal));  
       System.out.println(map0.getClass());  
       System.out.println(map0.toString());  
-  Map<String, String> map1 = list.stream().collect(Collectors.toMap(GroupBrandCateBO::getVersion, GroupBrandCateBO::getGroupCode));  
+    Map<String, String> map1 = list.stream().collect(Collectors.toMap(GroupBrandCateBO::getVersion, GroupBrandCateBO::getGroupCode));  
       System.out.println(map1.toString());  
 	  
 ```
@@ -28,6 +28,8 @@ List<GroupBrandCateBO> list = new ArrayList<>(
 
 Exception in thread “main” java.lang.IllegalStateException: Duplicate key……
 
+***
+
 ## 原因分析
 toMap()函数重载：
 未指定合并函数mergeFunction情况下，传入throwingMerger()返回BinaryOperator对象，当出现key重复时，调用合并函数！
@@ -35,20 +37,20 @@ toMap()函数重载：
 
 ```java 
 public static <T, K, U>  
-Collector<T, ?, Map<K,U>> toMap(Function<? super T, ? extends K> keyMapper,  
+    Collector<T, ?, Map<K,U>> toMap(Function<? super T, ? extends K> keyMapper,  
                                 Function<? super T, ? extends U> valueMapper) {  
     return toMap(keyMapper, valueMapper, throwingMerger(), HashMap::new);  
 }  
   
 public static <T, K, U>  
-Collector<T, ?, Map<K,U>> toMap(Function<? super T, ? extends K> keyMapper,  
+    Collector<T, ?, Map<K,U>> toMap(Function<? super T, ? extends K> keyMapper,  
                                 Function<? super T, ? extends U> valueMapper,  
                                 BinaryOperator<U> mergeFunction) {  
     return toMap(keyMapper, valueMapper, mergeFunction, HashMap::new);  
 }  
   
 public static <T, K, U, M extends Map<K, U>>  
-Collector<T, ?, M> toMap(Function<? super T, ? extends K> keyMapper,  
+    Collector<T, ?, M> toMap(Function<? super T, ? extends K> keyMapper,  
                             Function<? super T, ? extends U> valueMapper,  
                             BinaryOperator<U> mergeFunction,  
                             Supplier<M> mapSupplier) {  
@@ -63,6 +65,8 @@ private static <T> BinaryOperator<T> throwingMerger() {
 }  
 
 ```
+
+***
 
 解决方案：
 加上：
