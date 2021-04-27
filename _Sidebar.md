@@ -1,1 +1,1 @@
-![](https://zhouyuxin.net/article/img_14.jpg)
+![](https://www.zhouyuxin.net/uploads/2020/3/%E8%83%8C%E6%99%AF.jpg)
