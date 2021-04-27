@@ -1,2 +1,2 @@
-![](https://zhouyuxin.net/article/img_13.jpg)
+https://zhouyuxin.net/article/img_4.jpg
 [Blog URL](www.zhouyuxin.net)
