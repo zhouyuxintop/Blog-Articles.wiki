@@ -1,2 +1,1 @@
-![](https://zhouyuxin.net/article/img_4.jpg)
-[Blog URL](/www.zhouyuxin.net)
+![](https://wx2.sinaimg.cn/large/0066LGKLly1g31upkfvr1j308w06o3yw.jpg)
